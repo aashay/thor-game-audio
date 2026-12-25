@@ -1,5 +1,7 @@
 # Thor Game Audio
 
+<img src="docs/img/icon.png" width="96" alt="Thor Game Audio icon">
+
 Fix late game sounds on aptX Adaptive earbuds and headphones on the AYN Thor.
 
 The Thor puts aptX Adaptive earbuds and headphones in High Quality mode for most games. That mode is
@@ -37,7 +39,7 @@ Obtainium will tell you when a new version is out.
 
 ### adb
 ```
-adb install thor-game-audio-v0.2.apk
+adb install thor-game-audio-v0.3.apk
 ```
 
 ## Which earbuds and headphones?
@@ -56,6 +58,7 @@ I measured the round trip from the app to a microphone on a Thor with Genki Wave
 | aptX Adaptive, High Quality | 521 ms |
 
 High Quality also makes some apps queue about 380 ms of extra audio, so those games gain even more.
+[Read the technical write-up](docs/TECHNICAL.md) for the cause, the evidence and a bug report for AYN.
 
 ## Is it safe?
 

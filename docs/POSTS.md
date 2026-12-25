@@ -30,7 +30,7 @@ A few notes:
 - Don't disable `com.qualcomm.qtil.aptxals` to fix the lag. It crashes at every boot and reboots the
   device.
 
-The full technical write-up, including a bug report for AYN, is here: [link]
+The full technical write-up, including a bug report for AYN, is here: https://github.com/aashay/thor-game-audio/blob/main/docs/TECHNICAL.md
 
 ## AYN Discord
 
@@ -40,4 +40,4 @@ Switching cut my measured round trip from 521 ms to 241 ms. This open-source app
 setting and needs no permissions: https://github.com/aashay/thor-game-audio
 
 AYN team: the write-up explains the cause and a suggested fix. aptxals should match audio by UID,
-honour the user's override, and the setting belongs in Settings. [link]
+honour the user's override, and the setting belongs in Settings. https://github.com/aashay/thor-game-audio/blob/main/docs/TECHNICAL.md
