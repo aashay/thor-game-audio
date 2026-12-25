@@ -90,4 +90,5 @@ The APK lands in `build/thor-game-audio.apk`. To sign a release, set `KEYSTORE`,
 
 ## Disclaimer
 
-This project isn't affiliated with AYN or Qualcomm. aptX is a trademark of Qualcomm Technologies.
+This is a personal project, unrelated to my employer. It isn't affiliated with AYN or Qualcomm.
+aptX is a trademark of Qualcomm Technologies.
