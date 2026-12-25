@@ -5,12 +5,12 @@ Keep this file and its password **private and backed up** (password manager + of
 Every future update must be signed with the same key, or users can't update.
 
 ```
-keytool -genkeypair -keystore thor-game-audio-release.jks -alias release \
-  -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Thor Game Audio"
+keytool -genkeypair -keystore thor-bluetooth-lag-fix-release.jks -alias release \
+  -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Thor Bluetooth Lag Fix"
 ```
 
 Add these GitHub repo secrets (Settings → Secrets and variables → Actions):
-- `KEYSTORE_B64`: output of `base64 -i thor-game-audio-release.jks`
+- `KEYSTORE_B64`: output of `base64 -i thor-bluetooth-lag-fix-release.jks`
 - `KS_PASS`: keystore password
 - `KEY_ALIAS`: `release`
 - `KEY_PASS`: key password (same as KS_PASS if you didn't set a separate one)

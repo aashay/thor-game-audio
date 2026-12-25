@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Thor Game Audio from source with only the Android SDK and a JDK (17+).
+# Builds Thor Bluetooth Lag Fix from source with only the Android SDK and a JDK (17+).
 # No Gradle, no third-party libraries: aapt2 + javac + d8 + zipalign + apksigner.
 #
 #   ANDROID_SDK=/path/to/android-sdk ./build.sh
@@ -28,13 +28,13 @@ javac -source 11 -target 11 -Xlint:-options -classpath "$PLATFORM_JAR" -d "$OUT/
 
 if [ -n "${KEYSTORE:-}" ]; then
   "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --ks-key-alias "$KEY_ALIAS" \
-    --key-pass "pass:${KEY_PASS:-$KS_PASS}" --out "$OUT/thor-game-audio.apk" "$OUT/aligned.apk"
+    --key-pass "pass:${KEY_PASS:-$KS_PASS}" --out "$OUT/thor-bluetooth-lag-fix.apk" "$OUT/aligned.apk"
 else
   KS=local-debug.keystore
   [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass android -alias debug -keypass android \
       -dname "CN=Local Debug" -keyalg RSA -keysize 2048 -validity 10000 >/dev/null 2>&1
   "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-    --out "$OUT/thor-game-audio.apk" "$OUT/aligned.apk"
+    --out "$OUT/thor-bluetooth-lag-fix.apk" "$OUT/aligned.apk"
 fi
-"$BT/apksigner" verify "$OUT/thor-game-audio.apk"
-echo "built $OUT/thor-game-audio.apk"
+"$BT/apksigner" verify "$OUT/thor-bluetooth-lag-fix.apk"
+echo "built $OUT/thor-bluetooth-lag-fix.apk"

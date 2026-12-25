@@ -17,7 +17,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
- * Thor Game Audio: opens Qualcomm's hidden aptX settings screen so players can
+ * Thor Bluetooth Lag Fix: opens Qualcomm's hidden aptX settings screen so players can
  * switch aptX Adaptive earbuds/headphones to Gaming Mode. No permissions needed.
  */
 public class MainActivity extends Activity {
@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
 
         boolean available = getPackageManager().resolveActivity(new Intent().setComponent(APTX), 0) != null;
 
-        text("Thor Game Audio", 30, INK, true, 0);
+        text("Thor Bluetooth Lag Fix", 30, INK, true, 0);
         text("Fix late game sounds on aptX Adaptive earbuds and headphones.", 18, ACCENT, true, dp(4));
 
         if (!available) {

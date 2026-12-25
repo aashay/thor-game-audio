@@ -37,8 +37,8 @@ jobs:
 
       - name: Name, checksum and certificate
         run: |
-          APK="thor-game-audio-${GITHUB_REF_NAME}.apk"
-          cp build/thor-game-audio.apk "$APK"
+          APK="thor-bluetooth-lag-fix-${GITHUB_REF_NAME}.apk"
+          cp build/thor-bluetooth-lag-fix.apk "$APK"
           sha256sum "$APK" > SHA256SUMS.txt
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK" | grep -i "SHA-256" > signing-cert.txt
           {
@@ -57,5 +57,5 @@ jobs:
         with:
           body_path: notes.md
           files: |
-            thor-game-audio-${{ github.ref_name }}.apk
+            thor-bluetooth-lag-fix-${{ github.ref_name }}.apk
             SHA256SUMS.txt

@@ -63,7 +63,7 @@ High Quality.
 
 ## Fix
 
-1. Open `com.qualcomm.qtil.aptxacu/.aptxacuSettingsActivity` with the Thor Game Audio app, any
+1. Open `com.qualcomm.qtil.aptxacu/.aptxacuSettingsActivity` with the Thor Bluetooth Lag Fix app, any
    activity launcher, or adb:
    ```
    adb shell am start -n com.qualcomm.qtil.aptxacu/.aptxacuSettingsActivity

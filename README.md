@@ -1,6 +1,6 @@
-# Thor Game Audio
+# Thor Bluetooth Lag Fix
 
-<img src="docs/img/icon.png" width="96" alt="Thor Game Audio icon">
+<img src="docs/img/icon.png" width="96" alt="Thor Bluetooth Lag Fix icon">
 
 Fix late game sounds on aptX Adaptive earbuds and headphones on the AYN Thor.
 
@@ -25,21 +25,21 @@ To undo it, pick **Auto-adjust** on the same screen.
 ## Install
 
 ### On your Thor
-1. Open Chrome on your Thor and go to **github.com/aashay/thor-game-audio/releases/latest**.
+1. Open Chrome on your Thor and go to **github.com/aashay/thor-bluetooth-lag-fix/releases/latest**.
 2. Under **Assets**, tap the file that ends in **.apk** to download it.
 3. Tap **Open** when the download finishes.
 4. If Android blocks the install, tap **Settings**, turn on **Allow from this source**, and go back.
 5. Tap **Install**. If Play Protect warns you about an unknown app, tap **More details**, then
    **Install anyway**. Play Protect shows this warning for every app that isn't in the Play Store.
-6. Open **Thor Game Audio** and press the green button.
+6. Open **Thor Bluetooth Lag Fix** and press the green button.
 
 ### Obtainium
-Tap **Add App**, paste `https://github.com/aashay/thor-game-audio`, tap **Add**, then **Install**.
+Tap **Add App**, paste `https://github.com/aashay/thor-bluetooth-lag-fix`, tap **Add**, then **Install**.
 Obtainium will tell you when a new version is out.
 
 ### adb
 ```
-adb install thor-game-audio-v0.3.apk
+adb install thor-bluetooth-lag-fix-v0.4.apk
 ```
 
 ## Which earbuds and headphones?
@@ -88,7 +88,7 @@ The build uses no Gradle and no third-party code.
 ANDROID_SDK=/path/to/android-sdk ./build.sh
 ```
 
-The APK lands in `build/thor-game-audio.apk`. To sign a release, set `KEYSTORE`, `KS_PASS`,
+The APK lands in `build/thor-bluetooth-lag-fix.apk`. To sign a release, set `KEYSTORE`, `KS_PASS`,
 `KEY_ALIAS` and, optionally, `KEY_PASS`. Without them, the script signs with a throwaway debug key.
 
 ## Disclaimer
