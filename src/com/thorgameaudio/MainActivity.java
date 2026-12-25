@@ -1,8 +1,6 @@
 package com.thorgameaudio;
 
 import android.app.Activity;
-import android.content.ComponentName;
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -21,8 +19,6 @@ import android.widget.TextView;
  * switch aptX Adaptive earbuds/headphones to Gaming Mode. No permissions needed.
  */
 public class MainActivity extends Activity {
-    static final ComponentName APTX = new ComponentName(
-            "com.qualcomm.qtil.aptxacu", "com.qualcomm.qtil.aptxacu.aptxacuSettingsActivity");
 
     static final int BG = Color.rgb(12, 18, 32), CARD = Color.rgb(24, 33, 54),
             INK = Color.rgb(236, 241, 250), MUTED = Color.rgb(160, 172, 196),
@@ -44,7 +40,7 @@ public class MainActivity extends Activity {
         sv.addView(col);
         setContentView(sv);
 
-        boolean available = getPackageManager().resolveActivity(new Intent().setComponent(APTX), 0) != null;
+        boolean available = Aptx.settingsIntent(this) != null;
 
         text("Thor Bluetooth Lag Fix", 30, INK, true, 0);
         text("Fix late game sounds on aptX Adaptive earbuds and headphones.", 18, ACCENT, true, dp(4));
@@ -86,11 +82,8 @@ public class MainActivity extends Activity {
     }
 
     void open() {
-        try {
-            startActivity(new Intent(Intent.ACTION_MAIN).setComponent(APTX)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Exception e) {
-            text("Couldn’t open the aptX settings on this device.", 16, Color.rgb(255, 120, 120), true, dp(8));
+        if (!Aptx.open(this)) {
+            text("Couldn\u2019t open the aptX setting on this device.", 16, Color.rgb(255, 120, 120), true, dp(8));
         }
     }
 

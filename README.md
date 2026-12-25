@@ -22,6 +22,9 @@ screen, which is already on every Thor.
 
 To undo it, pick **Auto-adjust** on the same screen.
 
+To skip the guide, press and hold the app icon and tap **Open setting directly**. You can drag that
+shortcut to your home screen.
+
 ## You don't need this app
 
 The app only opens a screen that's already on your Thor. If you're comfortable with other tools, open
