@@ -1,0 +1,61 @@
+# Builds, signs and publishes the APK whenever a version tag (v0.2, v1.0, ...) is pushed.
+# The APK attached to each GitHub Release is built here from the public source.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+      - name: Build and sign
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: ANDROID_SDK="$ANDROID_HOME" KEYSTORE="$RUNNER_TEMP/release.keystore" ./build.sh
+
+      - name: Name, checksum and certificate
+        run: |
+          APK="thor-game-audio-${GITHUB_REF_NAME}.apk"
+          cp build/thor-game-audio.apk "$APK"
+          sha256sum "$APK" > SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK" | grep -i "SHA-256" > signing-cert.txt
+          {
+            echo "## Install"
+            echo "Download **$APK** below and open it on your Thor. Full steps: see the README."
+            echo
+            echo "## Verify"
+            echo '```'
+            cat SHA256SUMS.txt
+            cat signing-cert.txt
+            echo '```'
+            echo "Built by GitHub Actions from commit ${GITHUB_SHA}."
+          } > notes.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: notes.md
+          files: |
+            thor-game-audio-${{ github.ref_name }}.apk
+            SHA256SUMS.txt
