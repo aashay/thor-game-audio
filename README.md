@@ -22,6 +22,20 @@ screen, which is already on every Thor.
 
 To undo it, pick **Auto-adjust** on the same screen.
 
+## You don't need this app
+
+The app only opens a screen that's already on your Thor. If you're comfortable with other tools, open
+it yourself:
+
+- **Activity launcher:** Install Activity Launcher from the Play Store, search for **aptxacu**, and
+  open **aptxacuSettingsActivity**. You can also pin it to your home screen as a shortcut.
+- **adb:** Run this command:
+  ```
+  adb shell am start -n com.qualcomm.qtil.aptxacu/.aptxacuSettingsActivity
+  ```
+
+Then tap **Set audio profile preference** and change it from **Auto-adjust** to **Gaming Mode**.
+
 ## Install
 
 ### On your Thor
